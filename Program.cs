@@ -12,12 +12,12 @@ builder.Services.AddSignalR();
 // 2. Registrar nuestro simulador de sensor de fondo
 builder.Services.AddHostedService<SensorSimulatorWorker>();
 
-// 3. Configurar CORS para permitir que el cliente (que podría estar en otro dominio) se conecte al Hub de SignalR.
+// 3. Configurar CORS para permitir que el cliente se conecte al Hub de SignalR.
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("PermitirReact", policy =>
     {
-        policy.WithOrigins("http://localhost:3000", "http://localhost:5173") // Cambia esto al dominio de tu cliente React
+        policy.WithOrigins("http://localhost:3000", "http://localhost:5173") // dominio del cliente React
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials(); // Permite enviar cookies o credenciales de autenticación si es necesario
