@@ -1,0 +1,6 @@
+@SensorRealTimeBackend_HostAddress = http://localhost:5268
+
+GET {{SensorRealTimeBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
